@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IAUE — Automated Plagiarism Detection System</title>
+  <meta name="description" content="Front page for the IAUE Automated Plagiarism Detection System (APDS)." />
+  <style>
+    :root{
+      --primary:#0f4c81;
+      --accent:#ffb703;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f6f8fb;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,var(--bg),#eef3fb); color:#111}
+    .container{max-width:1100px;margin:36px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 18px rgba(15,76,129,0.12)}
+    h1{margin:0;font-size:20px}
+    p.lead{color:var(--muted);margin:4px 0 0;font-size:14px}
+
+    nav{display:flex;gap:12px}
+    .btn{background:var(--primary);color:white;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+    .btn.secondary{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+
+    .hero{margin-top:22px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));border-radius:12px;padding:22px;display:grid;grid-template-columns:1fr 380px;gap:20px;box-shadow:0 10px 30px rgba(15,76,129,0.06)}
+
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .feature{background:var(--card);padding:12px;border-radius:10px}
+    .feature h3{margin:0 0 6px;font-size:15px}
+    .feature p{margin:0;color:var(--muted);font-size:13px}
+
+    .upload-card{background:linear-gradient(180deg,var(--glass),#fff);padding:18px;border-radius:10px;border:1px solid rgba(15,76,129,0.06)}
+    .upload-card h3{margin:0 0 8px}
+    .upload-area{border:2px dashed rgba(15,76,129,0.12);padding:18px;border-radius:8px;text-align:center;background:transparent}
+    .upload-area input[type=file]{display:none}
+    .small{font-size:13px;color:var(--muted)}
+
+    .report{margin-top:12px;background:#0f1724;color:white;padding:12px;border-radius:8px;font-size:14px}
+    .report .meter{display:flex;align-items:center;gap:8px}
+    .meter-bar{height:10px;background:rgba(255,255,255,0.12);border-radius:999px;flex:1;overflow:hidden}
+    .meter-fill{height:100%;background:linear-gradient(90deg,var(--accent),#ff7a00);border-radius:999px;width:0%}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+    }
+
+    /* tiny helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(15,76,129,0.06);font-weight:600;color:var(--primary);font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><img src="IAUE Logo.jpg" alt="IAUE Logo" style="width:100%;height:100%;object-fit:cover;border-radius:10px;"></div>
+        <div>
+          <h1>IAUE — APDS</h1>
+          <p class="lead">Automated Plagiarism Detection System</p>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="#upload">Upload Manuscript</a>
+        <a class="btn secondary" href="#about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h2 style="margin-top:0">Keep postgraduate research original — fast, fair, transparent</h2>
+          <p class="muted">Upload your thesis or dissertation to run an originality check. Supervisors and administrators can review reports and manage the institutional repository.</p>
+
+          <div style="margin-top:18px" class="features">
+            <div class="feature">
+              <h3>Central Repository</h3>
+              <p>Securely index IAUE theses and dissertations for internal comparison and cross-checking.</p>
+            </div>
+            <div class="feature">
+              <h3>Smart Similarity</h3>
+              <p>Hybrid detection: cosine similarity, n-grams and semantic-aware checks to flag paraphrasing.</p>
+            </div>
+            <div class="feature">
+              <h3>Role-based Access</h3>
+              <p>Students, supervisors and admins each have tailored workflows and permissions.</p>
+            </div>
+            <div class="feature">
+              <h3>Clear Reports</h3>
+              <p>Downloadable similarity reports with highlighted sources and suggested actions.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" href="#">Student Login</a>
+            <a class="btn secondary" href="#">Supervisor Login</a>
+          </div>
+        </div>
+
+        <aside>
+          <div id="upload" class="upload-card">
+            <h3>Upload Document</h3>
+            <p class="small">Accepted: .pdf, .docx — Max: 20MB</p>
+
+            <label class="upload-area" for="fileInput" id="uploadArea">
+              <div style="margin-bottom:8px">Drag & drop or click to choose a file</div>
+              <div class="small">No file chosen</div>
+            </label>
+            <input id="fileInput" type="file" accept="application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button id="checkBtn" class="btn" style="flex:1" disabled>Run Similarity Check</button>
+              <button id="resetBtn" class="btn secondary" style="flex:1">Reset</button>
+            </div>
+
+            <div id="report" class="report" style="display:none">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <strong>Similarity: <span id="simPercent">0%</span></strong>
+                  <div class="muted" style="font-size:12px">Matched with internal repository & web sources</div>
+                </div>
+                <div class="pill">Status: <span id="statusText">Pending</span></div>
+              </div>
+
+              <div style="margin-top:12px" class="meter">
+                <div class="meter-bar"><div id="meterFill" class="meter-fill"></div></div>
+                <div style="min-width:44px;text-align:right;font-weight:700">&nbsp;</div>
+              </div>
+
+              <div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,0.9)">
+                <strong>Top match:</strong> <span id="topMatch">No matches</span>
+              </div>
+
+            </div>
+          </div>
+
+          <div style="margin-top:12px;text-align:center;color:var(--muted);font-size:13px">
+            <div>Demo mode — no files are uploaded to a server.</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div>© Ignatius Ajuru University of Education — APDS • Designed Lebsxpert Resources</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple client-side demo behaviour (no backend)
+    const fileInput = document.getElementById('fileInput');
+    const uploadArea = document.getElementById('uploadArea');
+    const checkBtn = document.getElementById('checkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const reportEl = document.getElementById('report');
+    const simPercent = document.getElementById('simPercent');
+    const meterFill = document.getElementById('meterFill');
+    const topMatch = document.getElementById('topMatch');
+    const statusText = document.getElementById('statusText');
+
+    let chosen = false;
+
+    uploadArea.addEventListener('click', ()=> fileInput.click());
+    uploadArea.addEventListener('dragover', (e)=>{e.preventDefault(); uploadArea.style.borderColor='rgba(15,76,129,0.3)'});
+    uploadArea.addEventListener('dragleave', ()=>{uploadArea.style.borderColor=''});
+    uploadArea.addEventListener('drop', (e)=>{e.preventDefault(); const f = e.dataTransfer.files[0]; handleFile(f)});
+
+    fileInput.addEventListener('change', ()=>handleFile(fileInput.files[0]));
+
+    function handleFile(f){
+      if(!f) return;
+      const info = uploadArea.querySelector('.small');
+      info.textContent = f.name + ' • ' + Math.round(f.size/1024) + 'KB';
+      chosen = true; checkBtn.disabled = false;
+    }
+
+    resetBtn.addEventListener('click', ()=>{
+      fileInput.value = '';
+      uploadArea.querySelector('.small').textContent = 'No file chosen';
+      chosen = false; checkBtn.disabled = true; reportEl.style.display='none';
+    });
+
+    checkBtn.addEventListener('click', ()=>{
+      if(!chosen) return;
+      // Demo: simulate analysis
+      statusText.textContent = 'Analyzing';
+      reportEl.style.display = 'block';
+      simPercent.textContent = '...';
+      meterFill.style.width = '0%';
+      topMatch.textContent = 'Searching...';
+
+      // Simulate a process with incremental updates
+      let progress = 0;
+      const interval = setInterval(()=>{
+        progress += Math.floor(Math.random()*12)+6; // jump
+        if(progress>=100) progress=100;
+        meterFill.style.width = progress + '%';
+        simPercent.textContent = progress + '%';
+        if(progress===100){
+          clearInterval(interval);
+          // heuristically decide status
+          const percent = Math.floor(20 + Math.random()*70);
+          simPercent.textContent = percent + '%';
+          meterFill.style.width = percent + '%';
+          topMatch.textContent = percent>40? 'Internal Repository — Thesis_2019.docx': 'No significant matches';
+          statusText.textContent = percent>40? 'Flagged': 'Acceptable';
+        }
+      }, 350);
+    });
+  </script>
+  <!-- About Us Modal -->
+  <div id="aboutModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999;">
+    <div style="background:white;max-width:480px;width:100%;border-radius:12px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.15);animation:fadeIn 0.25s ease-out;">
+      <h2 style="margin-top:0;color:#0f4c81;">About Us</h2>
+      <p style="color:#555;line-height:1.55;font-size:14px;">
+        The <strong>IAUE Automated Plagiarism Detection System (APDS)</strong> is designed to promote academic
+        integrity, originality, and transparency in postgraduate research. It provides a centralized
+        repository of theses and dissertations, performs advanced similarity checks using AI-driven
+        text‑matching techniques, and supports supervisors and administrators with clear and actionable
+        plagiarism reports.
+      </p>
+      <p style="color:#555;line-height:1.55;font-size:14px;">
+        APDS helps maintain IAUE’s commitment to high academic standards by ensuring that every submitted
+        work meets originality requirements before approval for final defense or publication.
+      </p>
+      <div style="text-align:right;margin-top:18px;">
+        <button id="closeAbout" style="background:#0f4c81;color:white;padding:8px 14px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // About Us modal controls
+    const aboutBtn = document.querySelector('a[href="#about"]');
+    const aboutModal = document.getElementById('aboutModal');
+    const closeAbout = document.getElementById('closeAbout');
+
+    aboutBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      aboutModal.style.display = 'flex';
+    });
+
+    closeAbout.addEventListener('click', ()=>{
+      aboutModal.style.display = 'none';
+    });
+
+    // Close modal when clicking outside the box
+    aboutModal.addEventListener('click', (e)=>{
+      if(e.target === aboutModal){
+        aboutModal.style.display = 'none';
+      }
+    });
+  </script>
+  <!-- Student Login Modal -->
+  <div id="studentModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999;">
+    <div style="background:white;max-width:420px;width:100%;border-radius:12px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.15);animation:fadeIn 0.25s ease-out;">
+      <h2 style="margin-top:0;color:#0f4c81;">Student Login</h2>
+      <p style="color:#555;font-size:14px;margin-top:-6px">Access your dashboard to upload and manage submissions.</p>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;">
+        <input type="text" placeholder="Matric Number" style="padding:10px;border-radius:8px;border:1px solid #ccc;font-size:14px;">
+        <input type="password" placeholder="Password" style="padding:10px;border-radius:8px;border:1px solid #ccc;font-size:14px;">
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;">
+        <button id="closeStudent" style="background:#bbb;color:white;padding:8px 14px;border:none;border-radius:8px;font-size:14px;cursor:pointer;">Cancel</button>
+        <button style="background:#0f4c81;color:white;padding:8px 16px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supervisor Login Modal -->
+  <div id="supervisorModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999;">
+    <div style="background:white;max-width:420px;width:100%;border-radius:12px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.15);animation:fadeIn 0.25s ease-out;">
+      <h2 style="margin-top:0;color:#0f4c81;">Supervisor Login</h2>
+      <p style="color:#555;font-size:14px;margin-top:-6px">Log in to review submissions and originality reports.</p>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px;">
+        <input type="text" placeholder="Staff ID" style="padding:10px;border-radius:8px;border:1px solid #ccc;font-size:14px;">
+        <input type="password" placeholder="Password" style="padding:10px;border-radius:8px;border:1px solid #ccc;font-size:14px;">
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;">
+        <button id="closeSupervisor" style="background:#bbb;color:white;padding:8px 14px;border:none;border-radius:8px;font-size:14px;cursor:pointer;">Cancel</button>
+        <button style="background:#0f4c81;color:white;padding:8px 16px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // About Us modal controls (existing)
+    const aboutBtn = document.querySelector('a[href="#about"]');
+    const aboutModal = document.getElementById('aboutModal');
+    const closeAbout = document.getElementById('closeAbout');
+
+    aboutBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      aboutModal.style.display = 'flex';
+    });
+    closeAbout.addEventListener('click', ()=> aboutModal.style.display='none');
+    aboutModal.addEventListener('click', (e)=>{ if(e.target===aboutModal) aboutModal.style.display='none'; });
+
+    // NEW — Student Login Modal
+    const studentBtn = document.querySelector('.btn[href="#"]');
+    const studentModal = document.getElementById('studentModal');
+    const closeStudent = document.getElementById('closeStudent');
+
+    studentBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      studentModal.style.display = 'flex';
+    });
+    closeStudent.addEventListener('click', ()=> studentModal.style.display='none');
+    studentModal.addEventListener('click', (e)=>{ if(e.target===studentModal) studentModal.style.display='none'; });
+
+    // NEW — Supervisor Login Modal
+    const supervisorBtn = document.querySelectorAll('.btn.secondary[href="#"]')[1];
+    const supervisorModal = document.getElementById('supervisorModal');
+    const closeSupervisor = document.getElementById('closeSupervisor');
+
+    supervisorBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      supervisorModal.style.display = 'flex';
+    });
+    closeSupervisor.addEventListener('click', ()=> supervisorModal.style.display='none');
+    supervisorModal.addEventListener('click', (e)=>{ if(e.target===supervisorModal) supervisorModal.style.display='none'; });
+  </script>
+</body>
+</html>
